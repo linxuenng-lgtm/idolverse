@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDOLVERSE — Beyond Idols, Beyond Entertainment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B0B12',
+                        surface: '#161624',
+                        surfaceLight: '#1E1E32',
+                        neonViolet: '#8B5CF6',
+                        electricMagenta: '#EC4899',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0B12;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        .glass-nav {
+            background: rgba(11, 11, 18, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #A78BFA 0%, #EC4899 50%, #F472B6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-card {
+            background: #161624;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glow-card:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.25);
+            transform: translateY(-2px);
+        }
+        .hero-bg {
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.16) 0%, transparent 45%),
+                linear-gradient(to bottom, rgba(11, 11, 18, 0.4), #0B0B12);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2D2D44;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B5CF6;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neonViolet selection:text-white">
+
+    <!-- STICKY GLASSMORPHISM TOP NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand Logo -->
+                <a href="#utama" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-neonViolet to-electricMagenta flex items-center justify-center shadow-lg shadow-neonViolet/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-sparkles text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-wider text-white">IDOL<span class="text-electricMagenta">VERSE</span></span>
+                        <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-slate-400 -mt-1">Company Portfolio • Digital Magazine</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center space-x-1 text-xs font-medium text-slate-300">
+                    <a href="#utama" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Utama</a>
+                    <a href="#identiti" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Identiti & Visi</a>
+                    <a href="#majalah" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Majalah & Interaktif</a>
+                    <a href="#perniagaan" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Perniagaan & USP</a>
+                    <a href="#khalayak" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Khalayak</a>
+                    <a href="#organisasi" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Organisasi & Pasukan</a>
+                    <a href="#operasi" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Operasi</a>
+                    <a href="#kelestarian" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Kelestarian</a>
+                </nav>
+
+                <!-- Action Badge / Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openMagazineModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-neonViolet to-electricMagenta text-white shadow-md shadow-electricMagenta/20 hover:opacity-95 transition">
+                        <i class="fa-solid fa-book-open"></i> Edisi Terkini
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="xl:hidden p-2.5 rounded-xl bg-surface text-slate-200 hover:text-white border border-white/10">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-surface border-b border-white/10 px-4 pt-2 pb-5 space-y-1">
+            <a href="#utama" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">01. Utama</a>
+            <a href="#identiti" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">02. Identiti & Visi</a>
+            <a href="#majalah" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">03. Majalah & Interaktif</a>
+            <a href="#perniagaan" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">04. Perniagaan & USP</a>
+            <a href="#khalayak" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">05. Khalayak Sasaran</a>
+            <a href="#organisasi" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">06. Organisasi & Pasukan (26 Staf)</a>
+            <a href="#operasi" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">07. Operasi & Aliran Kerja</a>
+            <a href="#kelestarian" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">08. Kelestarian</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="utama" class="relative min-h-screen flex items-center pt-24 pb-16 hero-bg border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Brand Pitch -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-neonViolet/40 text-xs font-semibold text-violet-300">
+                        <span class="w-2 h-2 rounded-full bg-electricMagenta animate-ping"></span>
+                        PORTFOLIO SYARIKAT & MAJALAH DIGITAL K-POP
+                    </div>
+
+                    <!-- Equation Pill: IDOL + VERSE -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-300">
+                        <span class="px-3 py-1 rounded-lg bg-neonViolet/20 border border-neonViolet/40 text-violet-300">IDOL</span>
+                        <span class="text-electricMagenta">+</span>
+                        <span class="px-3 py-1 rounded-lg bg-electricMagenta/20 border border-electricMagenta/40 text-pink-300">UNIVERSE</span>
+                        <span class="text-slate-500">=</span>
+                        <span class="text-white">DUNIA HIBURAN TANPA SEMPADAN</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.08]">
+                        IDOL<span class="gradient-text">VERSE</span>
+                    </h1>
+
+                    <p class="font-display font-bold text-lg sm:text-xl tracking-widest uppercase text-pink-400">
+                        “BEYOND IDOLS, BEYOND ENTERTAINMENT.”
+                    </p>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Gabungan perkataan <strong class="text-white">“Idol”</strong> dan <strong class="text-white">“Universe”</strong>. Platform majalah digital hiburan yang menghimpunkan pelbagai kandungan berkualiti berkaitan artis, muzik, dan budaya popular Korea serta antarabangsa secara interaktif.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#majalah" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-neonViolet to-electricMagenta text-white shadow-lg shadow-neonViolet/30 hover:opacity-95 transition flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Teroka Majalah Digital
+                        </a>
+                        <a href="#identiti" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-surface hover:bg-surfaceLight text-white border border-white/15 transition flex items-center gap-2">
+                            <i class="fa-solid fa-building"></i> Profil Korporat
+                        </a>
+                    </div>
+
+                    <!-- Quick Corporate Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">26</p>
+                            <p class="text-xs text-slate-400">Kakitangan Profesional</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-violet-400">5</p>
+                            <p class="text-xs text-slate-400">Jabatan Utama</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-pink-400">360°</p>
+                            <p class="text-xs text-slate-400">Ekosistem Interaktif</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Magazine Cover Mockup Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Decorative Glow -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-neonViolet to-electricMagenta rounded-3xl blur-xl opacity-40"></div>
+                        
+                        <div class="relative rounded-3xl bg-surface border border-white/15 p-5 shadow-2xl">
+                            <!-- Magazine Header Bar -->
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                                <span class="text-[11px] font-bold tracking-widest uppercase text-violet-300">ISSUE #01 • NOV 2026</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-electricMagenta/20 text-pink-300 border border-electricMagenta/30">EDISI DIGITAL</span>
+                            </div>
+
+                            <!-- Visual Cover Artwork -->
+                            <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-gradient-to-br from-indigo-950 via-purple-900 to-pink-900 flex flex-col justify-between p-6 border border-white/10">
+                                <!-- Abstract Stage Light SVG -->
+                                <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 400 500" fill="none">
+                                    <circle cx="200" cy="180" r="140" fill="url(#stageGlow)" />
+                                    <path d="M50 500 L180 140 L220 140 L350 500 Z" fill="url(#beam)" />
+                                    <defs>
+                                        <radialGradient id="stageGlow">
+                                            <stop offset="0%" stop-color="#EC4899" />
+                                            <stop offset="100%" stop-color="transparent" />
+                                        </radialGradient>
+                                        <linearGradient id="beam" x1="200" y1="140" x2="200" y2="500" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.6"/>
+                                            <stop offset="100%" stop-color="#0B0B12" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+
+                                <div class="relative z-10 text-center">
+                                    <p class="font-display font-black text-4xl tracking-widest text-white drop-shadow">IDOLVERSE</p>
+                                    <p class="text-[10px] tracking-[0.25em] text-pink-200 uppercase mt-1">Beyond Idols, Beyond Entertainment</p>
+                                </div>
+
+                                <div class="relative z-10 space-y-2 bg-obsidian/75 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-electricMagenta">FOKUS UTAMA BULAN INI</span>
+                                    <h3 class="font-display font-bold text-lg text-white leading-snug">Evolusi Gelombang Hallyu Generasi Ke-5 & Budaya Peminat Global</h3>
+                                    <div class="flex items-center justify-between pt-2 text-xs text-slate-300">
+                                        <span><i class="fa-regular fa-clock mr-1 text-violet-400"></i> 5 Min Bacaan</span>
+                                        <button onclick="openMagazineModal()" class="text-pink-400 font-semibold hover:underline">Baca Pratonton →</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. IDENTITI, VISI, MISI & OBJEKTIF (02 & 03) -->
+    <section id="identiti" class="py-20 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-electricMagenta">02 & 03 / HALA TUJU KORPORAT</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Identiti, Visi, Misi & Objektif Syarikat</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">Asas pembentukan jenama IDOLVERSE sebagai peneraju penerbitan majalah digital hiburan moden.</p>
+            </div>
+
+            <!-- Visi & Misi Grid -->
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <!-- VISI -->
+                <div class="glow-card rounded-2xl p-7 relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-neonViolet/20 border border-neonViolet/40 flex items-center justify-center text-violet-400 mb-5">
+                        <i class="fa-solid fa-eye text-xl"></i>
+                    </div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-violet-400">VISI SYARIKAT</span>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-2 leading-relaxed">
+                        “Menjadi platform majalah digital hiburan yang dikenali kerana kandungan berkualiti, kreatif dan relevan dalam industri hiburan antarabangsa.”
+                    </h3>
+                </div>
+
+                <!-- MISI -->
+                <div class="glow-card rounded-2xl p-7">
+                    <div class="w-12 h-12 rounded-xl bg-electricMagenta/20 border border-electricMagenta/40 flex items-center justify-center text-pink-400 mb-5">
+                        <i class="fa-solid fa-bullseye text-xl"></i>
+                    </div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-pink-400">MISI SYARIKAT</span>
+                    <ul class="mt-3 space-y-3 text-sm sm:text-base text-slate-200">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-electricMagenta mt-1"></i>
+                            <span>Menyediakan maklumat hiburan yang <strong>tepat dan terkini</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-electricMagenta mt-1"></i>
+                            <span>Menghasilkan <strong>kandungan digital yang kreatif</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-electricMagenta mt-1"></i>
+                            <span>Memberikan <strong>pengalaman pembacaan interaktif</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-electricMagenta mt-1"></i>
+                            <span>Membina <strong>komuniti peminat yang positif</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-electricMagenta mt-1"></i>
+                            <span>Mengembangkan jenama <strong>Idolverse</strong> ke peringkat serantau dan antarabangsa.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 5 Objektif Syarikat -->
+            <div class="bg-surface/60 border border-white/10 rounded-2xl p-6 sm:p-8">
+                <h3 class="font-display font-bold text-lg text-white mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-compass text-neonViolet"></i> 5 Objektif Utama Syarikat
+                </h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/5">
+                        <span class="font-display font-black text-2xl text-neonViolet">01</span>
+                        <p class="text-sm text-slate-200 mt-2">Menyampaikan berita dan perkembangan terkini industri hiburan.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/5">
+                        <span class="font-display font-black text-2xl text-electricMagenta">02</span>
+                        <p class="text-sm text-slate-200 mt-2">Meningkatkan minat khalayak terhadap majalah digital.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/5">
+                        <span class="font-display font-black text-2xl text-neonViolet">03</span>
+                        <p class="text-sm text-slate-200 mt-2">Menghasilkan penerbitan multimedia yang menarik dan mudah diakses.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/5">
+                        <span class="font-display font-black text-2xl text-electricMagenta">04</span>
+                        <p class="text-sm text-slate-200 mt-2">Membina hubungan dengan peminat, jenama dan industri hiburan.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/5">
+                        <span class="font-display font-black text-2xl text-neonViolet">05</span>
+                        <p class="text-sm text-slate-200 mt-2">Menjana pendapatan melalui pelbagai sumber digital.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PRODUK, MAJALAH DIGITAL & PENGALAMAN INTERAKTIF (06 & 07 - INTERACTIVE DEMO) -->
+    <section id="majalah" class="py-20 border-b border-white/5 bg-gradient-to-b from-obsidian via-surface/30 to-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-neonViolet">06 & 07 / PRODUK & HAB INTERAKTIF</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Produk, Majalah Digital & Pengalaman Peminat</h2>
+                </div>
+                <button onclick="openMagazineModal()" class="self-start md:self-auto px-5 py-2.5 rounded-xl bg-surface hover:bg-surfaceLight border border-neonViolet/40 text-xs font-semibold text-violet-300 transition flex items-center gap-2">
+                    <i class="fa-solid fa-tablet-screen-button"></i> Buka Pratonton Artikel Majalah
+                </button>
+            </div>
+
+            <!-- 5 Produk & Perkhidmatan -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-14">
+                <div class="glow-card rounded-2xl p-5">
+                    <div class="w-10 h-10 rounded-lg bg-neonViolet/20 text-violet-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Majalah Digital</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Terbitan berkala dengan artikel, berita, fotografi dan ulasan muzik.</p>
+                </div>
+                <div class="glow-card rounded-2xl p-5">
+                    <div class="w-10 h-10 rounded-lg bg-electricMagenta/20 text-pink-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Berita Hiburan</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Kemas kini harian tentang K-pop, selebriti, muzik dan budaya popular.</p>
+                </div>
+                <div class="glow-card rounded-2xl p-5">
+                    <div class="w-10 h-10 rounded-lg bg-neonViolet/20 text-violet-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Profil & Temu Bual</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Pengenalan artis, perjalanan kerjaya, pencapaian dan sesi temu bual.</p>
+                </div>
+                <div class="glow-card rounded-2xl p-5">
+                    <div class="w-10 h-10 rounded-lg bg-electricMagenta/20 text-pink-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Kandungan Multimedia</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Video pendek, fotografi, editorial dan kandungan visual berestetik.</p>
+                </div>
+                <div class="glow-card rounded-2xl p-5">
+                    <div class="w-10 h-10 rounded-lg bg-neonViolet/20 text-violet-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Aktiviti Komuniti</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Kuiz, undian, perbincangan dan aktiviti digital peminat.</p>
+                </div>
+            </div>
+
+            <!-- LIVE INTERACTIVE FANDOM HUB DEMO -->
+            <div class="rounded-3xl bg-surface border border-neonViolet/30 p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5 mb-6">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-electricMagenta/20 text-pink-300">DEMO INTERAKTIF LANGSUNG</span>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1.5">Hab Komuniti & Pengalaman Pembaca IDOLVERSE</h3>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs bg-obsidian px-3.5 py-2 rounded-xl border border-white/10">
+                        <i class="fa-solid fa-coins text-amber-400"></i>
+                        <span class="text-slate-300">Mata Pembaca Anda:</span>
+                        <span id="idol-points" class="font-bold text-white">120</span>
+                        <span class="text-violet-400 font-semibold">Idol Points</span>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Widget 1: Live Weekly Poll -->
+                    <div class="bg-obsidian/90 rounded-2xl p-6 border border-white/10">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold text-violet-400 uppercase tracking-wider"><i class="fa-solid fa-chart-simple mr-1"></i> Undian Mingguan</span>
+                            <span id="total-votes-badge" class="text-xs text-slate-400">1,240 undian</span>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-white mb-1">Artis / Comeback Pilihan Muka Depan Kedua (Sub-Cover)</h4>
+                        <p class="text-xs text-slate-400 mb-5">Klik pilihan anda untuk mengundi secara langsung & kumpul +20 Idol Points:</p>
+
+                        <div id="poll-container" class="space-y-3">
+                            <!-- Poll items rendered by JS -->
+                        </div>
+                        <p id="poll-feedback" class="text-xs text-emerald-400 mt-4 hidden"></p>
+                    </div>
+
+                    <!-- Widget 2: Mini K-Pop Trivia Quiz -->
+                    <div class="bg-obsidian/90 rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-electricMagenta uppercase tracking-wider"><i class="fa-solid fa-brain mr-1"></i> Kuiz Hiburan Hallyu</span>
+                                <span id="quiz-progress" class="text-xs text-slate-400">Soalan 1 / 3</span>
+                            </div>
+                            <h4 id="quiz-question" class="font-display font-bold text-lg text-white mb-4">
+                                Apakah maksud gabungan nama majalah digital “IDOLVERSE”?
+                            </h4>
+
+                            <div id="quiz-options" class="space-y-2.5">
+                                <!-- Quiz options rendered by JS -->
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                            <p id="quiz-feedback" class="text-xs font-medium text-slate-300">Pilih jawapan yang tepat untuk menguji pengetahuan anda.</p>
+                            <button id="next-quiz-btn" onclick="nextQuizQuestion()" class="hidden px-4 py-2 rounded-lg text-xs font-semibold bg-neonViolet text-white hover:bg-violet-500 transition">
+                                Soalan Seterusnya →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MODEL PERNIAGAAN & KEUNIKAN / USP (04, 05 & 06) -->
+    <section id="perniagaan" class="py-20 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-electricMagenta">04, 05 & 06 / STRATEGI KOMERSIAL & USP</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Model Perniagaan & Keunikan IDOLVERSE</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">Kepelbagaian aliran pendapatan digital digabungkan dengan nilai tambah komuniti yang membezakan IDOLVERSE daripada portal hiburan biasa.</p>
+            </div>
+
+            <!-- USP Equation Banner -->
+            <div class="rounded-3xl bg-gradient-to-r from-violet-950/80 via-surface to-pink-950/80 border border-neonViolet/40 p-6 sm:p-8 mb-12">
+                <div class="text-center max-w-3xl mx-auto mb-8">
+                    <span class="text-xs font-bold tracking-widest uppercase text-pink-400">UNIQUE SELLING PROPOSITION (USP)</span>
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 my-4">
+                        <span class="px-5 py-2.5 rounded-2xl bg-obsidian border border-neonViolet/50 font-display font-extrabold text-base sm:text-xl text-white shadow-lg">
+                            <i class="fa-solid fa-newspaper text-neonViolet mr-2"></i>MAJALAH DIGITAL
+                        </span>
+                        <span class="font-display font-black text-2xl text-electricMagenta">+</span>
+                        <span class="px-5 py-2.5 rounded-2xl bg-obsidian border border-electricMagenta/50 font-display font-extrabold text-base sm:text-xl text-white shadow-lg">
+                            <i class="fa-solid fa-heart text-electricMagenta mr-2"></i>KOMUNITI PEMINAT
+                        </span>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-300">
+                        Idolverse bukan sahaja menyampaikan maklumat hiburan, malah memberi peluang kepada pembaca untuk berinteraksi secara aktif melalui undian, kuiz, dan ruang perbincangan komuniti yang selamat.
+                    </p>
+                </div>
+
+                <!-- 5 Kelebihan Utama -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="bg-obsidian/80 border border-white/10 rounded-xl p-4">
+                        <span class="text-[11px] font-bold text-violet-400">KELEBIHAN 1</span>
+                        <h4 class="font-bold text-sm text-white mt-1">Kewartawanan Positif</h4>
+                        <p class="text-xs text-slate-400 mt-1">Bebas gosip murahan dan *clickbait* toksik untuk keselamatan jenama penaja.</p>
+                    </div>
+                    <div class="bg-obsidian/80 border border-white/10 rounded-xl p-4">
+                        <span class="text-[11px] font-bold text-pink-400">KELEBIHAN 2</span>
+                        <h4 class="font-bold text-sm text-white mt-1">Bahasa & Budaya Tepat</h4>
+                        <p class="text-xs text-slate-400 mt-1">Penyampaian Bahasa Melayu moden & terjemahan tepat istilah budaya Korea.</p>
+                    </div>
+                    <div class="bg-obsidian/80 border border-white/10 rounded-xl p-4">
+                        <span class="text-[11px] font-bold text-violet-400">KELEBIHAN 3</span>
+                        <h4 class="font-bold text-sm text-white mt-1">Pengalaman Interaktif</h4>
+                        <p class="text-xs text-slate-400 mt-1">Undian muka depan (*Sub-Cover*), kuiz mingguan dan visual multimedia moden.</p>
+                    </div>
+                    <div class="bg-obsidian/80 border border-white/10 rounded-xl p-4">
+                        <span class="text-[11px] font-bold text-pink-400">KELEBIHAN 4</span>
+                        <h4 class="font-bold text-sm text-white mt-1">Ruang Komuniti Selamat</h4>
+                        <p class="text-xs text-slate-400 mt-1">Moderasi aktif bagi mengelakkan *fanwars* serta memupuk perbincangan sihat.</p>
+                    </div>
+                    <div class="bg-obsidian/80 border border-white/10 rounded-xl p-4">
+                        <span class="text-[11px] font-bold text-violet-400">KELEBIHAN 5</span>
+                        <h4 class="font-bold text-sm text-white mt-1">Hab Informasi Berpusat</h4>
+                        <p class="text-xs text-slate-400 mt-1">Menghimpunkan berita, profil artis, ulasan album dan kalendar acara tempatan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Columns: 5 Keunikan Identiti Jenama vs 5 Model Perniagaan -->
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- 5 Keunikan Idolverse (04/IDENTITI JENAMA) -->
+                <div class="glow-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-display font-bold text-xl text-white mb-5 flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-neonViolet/20 text-neonViolet flex items-center justify-center text-sm"><i class="fa-solid fa-gem"></i></span>
+                        5 Elemen Identiti & Keunikan Jenama
+                    </h3>
+                    <div class="space-y-3.5">
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-white/5 flex items-start gap-3.5">
+                            <span class="font-bold text-neonViolet text-sm mt-0.5">01</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Kandungan K-Pop</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Berita, profil artis, *comeback*, album dan perkembangan industri terkini.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-white/5 flex items-start gap-3.5">
+                            <span class="font-bold text-electricMagenta text-sm mt-0.5">02</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Interaksi Peminat</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Undian, kuiz, ruangan komen dan aktiviti khas komuniti.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-white/5 flex items-start gap-3.5">
+                            <span class="font-bold text-neonViolet text-sm mt-0.5">03</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Liputan Antarabangsa</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">K-pop serta budaya popular dan hiburan antarabangsa.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-white/5 flex items-start gap-3.5">
+                            <span class="font-bold text-electricMagenta text-sm mt-0.5">04</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Penerbitan Multimedia</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Gabungan artikel, fotografi, video dan kandungan visual berimpak tinggi.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-white/5 flex items-start gap-3.5">
+                            <span class="font-bold text-neonViolet text-sm mt-0.5">05</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Komuniti Digital</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Ruang inklusif untuk peminat berkongsi minat dan pendapat.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Model Perniagaan (05/PERNIAGAAN) -->
+                <div class="glow-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-display font-bold text-xl text-white mb-5 flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-electricMagenta/20 text-electricMagenta flex items-center justify-center text-sm"><i class="fa-solid fa-sack-dollar"></i></span>
+                        5 Saluran Model Perniagaan (Penjanaan Hasil)
+                    </h3>
+                    <div class="space-y-3.5">
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-white/5 flex items-start gap-3.5">
+                            <i class="fa-solid fa-rectangle-ad text-pink-400 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Pengiklanan Digital</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Paparan iklan berbayar pada laman web dan platform digital rasmi.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-white/5 flex items-start gap-3.5">
+                            <i class="fa-solid fa-crown text-amber-400 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Langganan Premium</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Akses kepada kandungan eksklusif tambahan untuk pelanggan berbayar.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-white/5 flex items-start gap-3.5">
+                            <i class="fa-solid fa-handshake text-violet-400 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Penajaan & Kerjasama</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Kerjasama kandungan berjenama dengan industri fesyen, kecantikan dan hiburan.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-white/5 flex items-start gap-3.5">
+                            <i class="fa-solid fa-link text-pink-400 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Pemasaran Affiliate</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Komisen melalui pautan pembelian album rasmi dan barangan peminat (*merchandise*).</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian border border-white/5 flex items-start gap-3.5">
+                            <i class="fa-solid fa-bullhorn text-violet-400 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Ruang Promosi</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Pakej promosi berbayar khas kepada jenama komersial dan pengiklan acara.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. KHALAYAK SASARAN & STRATEGI PENGLIBATAN (07) -->
+    <section id="khalayak" class="py-20 border-b border-white/5 bg-surface/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-neonViolet">07 / SEGMEN PASARAN & KOMUNITI</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Khalayak Sasaran & Strategi Penglibatan</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">Fokus kepada pengguna muda yang aktif dalam budaya digital serta strategi membina hubungan dua hala bersama pembaca.</p>
+            </div>
+
+            <!-- Demografi & Psikografi -->
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <div class="glow-card rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-neonViolet/20 text-violet-400 flex items-center justify-center">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Profil Demografi</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-obsidian border border-white/5">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400">Umur</span>
+                            <p class="font-bold text-base text-white mt-1">18 – 30 Tahun</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian border border-white/5">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400">Jantina</span>
+                            <p class="font-bold text-base text-white mt-1">Lelaki & Perempuan</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian border border-white/5">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400">Lokasi</span>
+                            <p class="font-bold text-base text-white mt-1">Malaysia & Antarabangsa</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-obsidian border border-white/5">
+                            <span class="text-[11px] uppercase tracking-wider text-slate-400">Pekerjaan</span>
+                            <p class="font-bold text-base text-white mt-1">Pelajar Universiti & Bekerja</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glow-card rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-electricMagenta/20 text-pink-400 flex items-center justify-center">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">Profil Psikografi</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex items-center gap-3 p-2.5 rounded-lg bg-obsidian border border-white/5">
+                            <i class="fa-solid fa-music text-pink-400"></i> Meminati K-pop dan hiburan antarabangsa
+                        </li>
+                        <li class="flex items-center gap-3 p-2.5 rounded-lg bg-obsidian border border-white/5">
+                            <i class="fa-solid fa-mobile-screen text-violet-400"></i> Aktif menggunakan platform media sosial harian
+                        </li>
+                        <li class="flex items-center gap-3 p-2.5 rounded-lg bg-obsidian border border-white/5">
+                            <i class="fa-solid fa-star text-pink-400"></i> Mengikuti rapat perkembangan semasa artis & *comeback*
+                        </li>
+                        <li class="flex items-center gap-3 p-2.5 rounded-lg bg-obsidian border border-white/5">
+                            <i class="fa-solid fa-shirt text-violet-400"></i> Berminat dengan fesyen, kecantikan Korea & budaya pop
+                        </li>
+                        <li class="flex items-center gap-3 p-2.5 rounded-lg bg-obsidian border border-white/5">
+                            <i class="fa-solid fa-share-nodes text-pink-400"></i> Gemar berkongsi maklumat dan berinteraksi dalam komuniti
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 5 Strategi Penglibatan Khalayak -->
+            <div class="bg-surface border border-white/10 rounded-2xl p-6 sm:p-8">
+                <h3 class="font-display font-bold text-lg text-white mb-6">5 Strategi Penglibatan Khalayak (Hubungan Dua Hala)</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/5 text-center">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-neonViolet/20 text-violet-400 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-check-to-slot"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-white">Undian Mingguan</h4>
+                        <p class="text-xs text-slate-400 mt-1.5">Pilihan artis atau lagu popular setiap minggu.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/5 text-center">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-electricMagenta/20 text-pink-400 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-white">Kuiz Hiburan</h4>
+                        <p class="text-xs text-slate-400 mt-1.5">Kuiz muzik, kumpulan idola dan budaya pop.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/5 text-center">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-neonViolet/20 text-violet-400 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-white">Ruang Komen</h4>
+                        <p class="text-xs text-slate-400 mt-1.5">Menggalakkan pembaca berkongsi pandangan secara beretika.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/5 text-center">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-electricMagenta/20 text-pink-400 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-compact-disc"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-white">Kempen Comeback</h4>
+                        <p class="text-xs text-slate-400 mt-1.5">Aktiviti khas sempena pelancaran album baharu artis.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-obsidian border border-white/5 text-center">
+                        <div class="w-10 h-10 mx-auto rounded-full bg-neonViolet/20 text-violet-400 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-white">Kandungan Boleh Kongsi</h4>
+                        <p class="text-xs text-slate-400 mt-1.5">Visual ringkas berestetik yang menggalakkan perkongsian sosial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PENGURUSAN, CARTA ORGANISASI & 26 KAKITANGAN (08) -->
+    <section id="organisasi" class="py-20 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-electricMagenta">08 / PENGURUSAN & MODAL INSAN</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Pasukan Pengurusan & Struktur Organisasi</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">Gabungan <strong class="text-white">6 Pengurusan Utama</strong> dan <strong class="text-white">20 Kakitangan Bawahan</strong> (jumlah keseluruhan <strong class="text-violet-400">26 jawatan</strong>) merentasi lima jabatan teras.</p>
+            </div>
+
+            <!-- 6 Pasukan Pengurusan Utama -->
+            <h3 class="font-display font-bold text-lg text-white mb-5">Barisan Pengurusan Utama (6 Jawatan Teras)</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+                <!-- 1. CEO -->
+                <div class="glow-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase bg-neonViolet/20 text-violet-300 border border-neonViolet/30">CEO / Ketua Pegawai Eksekutif</span>
+                        <i class="fa-solid fa-chess-king text-violet-400"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-white">Kok Ying Wei</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Menentukan hala tuju strategik, kepimpinan korporat dan keputusan utama syarikat.</p>
+                </div>
+
+                <!-- 2. Editor-in-Chief -->
+                <div class="glow-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase bg-electricMagenta/20 text-pink-300 border border-electricMagenta/30">Editor-in-Chief / Ketua Editor</span>
+                        <i class="fa-solid fa-pen-nib text-pink-400"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-white">Choi Feng Qi</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Mengawal kualiti editorial, gaya penulisan kandungan dan ketepatan maklumat penerbitan.</p>
+                </div>
+
+                <!-- 3. Marketing Manager -->
+                <div class="glow-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase bg-neonViolet/20 text-violet-300 border border-neonViolet/30">Marketing Manager / Pengurus Pemasaran</span>
+                        <i class="fa-solid fa-bullhorn text-violet-400"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-white">Goh Hui Yan</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Menerajui strategi promosi digital, jualan pengiklanan dan kerjasama jenama komersial.</p>
+                </div>
+
+                <!-- 4. Operations Manager -->
+                <div class="glow-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase bg-electricMagenta/20 text-pink-300 border border-electricMagenta/30">Operations Manager / Pengurus Operasi</span>
+                        <i class="fa-solid fa-gears text-pink-400"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-white">Aim Mailianah</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Menyelia operasi harian, penyelarasan penerbitan dan pengurusan sumber syarikat.</p>
+                </div>
+
+                <!-- 5. Finance Manager -->
+                <div class="glow-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase bg-neonViolet/20 text-violet-300 border border-neonViolet/30">Finance Manager / Pengurus Kewangan</span>
+                        <i class="fa-solid fa-chart-pie text-violet-400"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-white">Lai Wun Xi</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Menguruskan belanjawan operasi, rekod kewangan, aliran tunai dan pendapatan syarikat.</p>
+                </div>
+
+                <!-- 6. Human Resource Manager -->
+                <div class="glow-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase bg-electricMagenta/20 text-pink-300 border border-electricMagenta/30">Human Resource Manager / Pengurus Sumber Manusia</span>
+                        <i class="fa-solid fa-users-gear text-pink-400"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-white">Ng Lin Xuen</h4>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Pengambilan 20 kakitangan bawahan, sistem giliran tugasan konsert & kebajikan tenaga kerja.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Visual Organizational Chart -->
+            <div class="bg-surface border border-white/10 rounded-3xl p-6 sm:p-8 mb-14">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-violet-400">CARTA ORGANISASI INTERAKTIF</span>
+                    <h3 class="font-display font-bold text-xl text-white mt-1">Struktur Jabatan IDOLVERSE (Klik Jabatan untuk Lihat Kakitangan)</h3>
+                </div>
+
+                <!-- Top Node: CEO -->
+                <div class="flex flex-col items-center">
+                    <div class="px-6 py-4 rounded-2xl bg-gradient-to-r from-neonViolet to-electricMagenta text-white text-center shadow-lg shadow-neonViolet/30 w-full max-w-xs">
+                        <p class="text-[11px] font-bold uppercase tracking-wider opacity-90">Ketua Pegawai Eksekutif (CEO)</p>
+                        <p class="font-display font-extrabold text-lg">Kok Ying Wei</p>
+                    </div>
+
+                    <!-- Vertical Connector Line -->
+                    <div class="w-0.5 h-8 bg-neonViolet/60"></div>
+                    <!-- Horizontal Connector Bar (Desktop) -->
+                    <div class="hidden lg:block w-4/5 h-0.5 bg-neonViolet/60"></div>
+
+                    <!-- 5 Department Nodes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 w-full mt-4 lg:mt-0">
+                        <button onclick="filterStaff('Editorial')" class="dept-node group flex flex-col items-center text-center">
+                            <div class="hidden lg:block w-0.5 h-6 bg-neonViolet/60"></div>
+                            <div class="w-full p-4 rounded-2xl bg-obsidian border border-white/10 group-hover:border-neonViolet transition">
+                                <span class="text-xs font-bold text-violet-400">JABATAN 01</span>
+                                <h4 class="font-display font-bold text-base text-white mt-1">Editorial</h4>
+                                <p class="text-[11px] text-slate-400 mt-1">Choi Feng Qi • 5 Staf</p>
+                            </div>
+                        </button>
+
+                        <button onclick="filterStaff('Pemasaran')" class="dept-node group flex flex-col items-center text-center">
+                            <div class="hidden lg:block w-0.5 h-6 bg-neonViolet/60"></div>
+                            <div class="w-full p-4 rounded-2xl bg-obsidian border border-white/10 group-hover:border-electricMagenta transition">
+                                <span class="text-xs font-bold text-pink-400">JABATAN 02</span>
+                                <h4 class="font-display font-bold text-base text-white mt-1">Pemasaran</h4>
+                                <p class="text-[11px] text-slate-400 mt-1">Goh Hui Yan • 4 Staf</p>
+                            </div>
+                        </button>
+
+                        <button onclick="filterStaff('Operasi')" class="dept-node group flex flex-col items-center text-center">
+                            <div class="hidden lg:block w-0.5 h-6 bg-neonViolet/60"></div>
+                            <div class="w-full p-4 rounded-2xl bg-obsidian border border-white/10 group-hover:border-neonViolet transition">
+                                <span class="text-xs font-bold text-violet-400">JABATAN 03</span>
+                                <h4 class="font-display font-bold text-base text-white mt-1">Operasi</h4>
+                                <p class="text-[11px] text-slate-400 mt-1">Aim Mailianah • 4 Staf</p>
+                            </div>
+                        </button>
+
+                        <button onclick="filterStaff('Kewangan')" class="dept-node group flex flex-col items-center text-center">
+                            <div class="hidden lg:block w-0.5 h-6 bg-neonViolet/60"></div>
+                            <div class="w-full p-4 rounded-2xl bg-obsidian border border-white/10 group-hover:border-electricMagenta transition">
+                                <span class="text-xs font-bold text-pink-400">JABATAN 04</span>
+                                <h4 class="font-display font-bold text-base text-white mt-1">Kewangan</h4>
+                                <p class="text-[11px] text-slate-400 mt-1">Lai Wun Xi • 3 Staf</p>
+                            </div>
+                        </button>
+
+                        <button onclick="filterStaff('Sumber Manusia')" class="dept-node group flex flex-col items-center text-center sm:col-span-2 lg:col-span-1">
+                            <div class="hidden lg:block w-0.5 h-6 bg-neonViolet/60"></div>
+                            <div class="w-full p-4 rounded-2xl bg-obsidian border border-white/10 group-hover:border-neonViolet transition">
+                                <span class="text-xs font-bold text-violet-400">JABATAN 05</span>
+                                <h4 class="font-display font-bold text-base text-white mt-1">Pengurus Sumber Manusia</h4>
+                                <p class="text-[11px] text-slate-400 mt-1">Ng Lin Xuen • 4 Staf</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 rounded-xl bg-obsidian/70 border border-white/5 text-center text-xs text-slate-300">
+                    <i class="fa-solid fa-circle-info text-neonViolet mr-1.5"></i>
+                    <strong>Penyelarasan Operasi:</strong> Fungsi pentadbiran dan sumber manusia diselaraskan di bawah Jabatan Operasi bagi memastikan kelancaran kerja merentas kesemua <strong>26 kakitangan</strong>.
+                </div>
+            </div>
+
+            <!-- Interactive Filterable Directory for 20 Jawatan Kakitangan Bawahan -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">Direktori 20 Jawatan Kakitangan Bawahan</h3>
+                        <p class="text-xs text-slate-400 mt-1">20 orang kakitangan bawahan + 6 pengurusan utama = <strong class="text-white">26 jawatan keseluruhan</strong></p>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex flex-wrap gap-2" id="staff-filter-buttons">
+                        <button onclick="filterStaff('Semua')" data-filter="Semua" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-neonViolet text-white transition">Semua (20)</button>
+                        <button onclick="filterStaff('Editorial')" data-filter="Editorial" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface text-slate-300 hover:text-white border border-white/10 transition">Editorial (5)</button>
+                        <button onclick="filterStaff('Pemasaran')" data-filter="Pemasaran" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface text-slate-300 hover:text-white border border-white/10 transition">Pemasaran (4)</button>
+                        <button onclick="filterStaff('Operasi')" data-filter="Operasi" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface text-slate-300 hover:text-white border border-white/10 transition">Operasi (4)</button>
+                        <button onclick="filterStaff('Kewangan')" data-filter="Kewangan" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface text-slate-300 hover:text-white border border-white/10 transition">Kewangan (3)</button>
+                        <button onclick="filterStaff('Sumber Manusia')" data-filter="Sumber Manusia" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface text-slate-300 hover:text-white border border-white/10 transition">Sumber Manusia (4)</button>
+                    </div>
+                </div>
+
+                <!-- Staff Grid Rendered by JS -->
+                <div id="staff-grid" class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. OPERASI, ALIRAN KERJA PENERBITAN & PEMASARAN DIGITAL (09) -->
+    <section id="operasi" class="py-20 border-b border-white/5 bg-surface/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-neonViolet">09 / OPERASI & KAWALAN KUALITI</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Aliran Kerja Penerbitan & Strategi Digital</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">Proses penerbitan berstruktur 7 langkah dari peringkat perancangan idea sehingga penilaian analitik prestasi.</p>
+            </div>
+
+            <!-- 7-Step Interactive Timeline -->
+            <div class="mb-14">
+                <h3 class="font-display font-bold text-lg text-white mb-6">Aliran Kerja Penerbitan (7 Fasa Utama)</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Step 01 -->
+                    <div class="glow-card rounded-2xl p-5 relative">
+                        <span class="font-display font-black text-3xl text-neonViolet/30 absolute top-4 right-5">01</span>
+                        <span class="text-[11px] font-bold uppercase text-violet-400">FASA 01</span>
+                        <h4 class="font-display font-bold text-base text-white mt-1">Perancangan</h4>
+                        <p class="text-xs text-slate-300 mt-2">Tema dan tajuk ditentukan mengikut trend semasa.</p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-pink-300 font-medium">
+                            <i class="fa-solid fa-user-check mr-1"></i> Ketua Editor & Penyelaras Penerbitan
+                        </div>
+                    </div>
+
+                    <!-- Step 02 -->
+                    <div class="glow-card rounded-2xl p-5 relative">
+                        <span class="font-display font-black text-3xl text-electricMagenta/30 absolute top-4 right-5">02</span>
+                        <span class="text-[11px] font-bold uppercase text-pink-400">FASA 02</span>
+                        <h4 class="font-display font-bold text-base text-white mt-1">Penyelidikan</h4>
+                        <p class="text-xs text-slate-300 mt-2">Maklumat, fakta dan bahan dikumpulkan bagi menjamin ketepatan sumber.</p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-violet-300 font-medium">
+                            <i class="fa-solid fa-user-check mr-1"></i> Penyelidik Kandungan
+                        </div>
+                    </div>
+
+                    <!-- Step 03 -->
+                    <div class="glow-card rounded-2xl p-5 relative">
+                        <span class="font-display font-black text-3xl text-neonViolet/30 absolute top-4 right-5">03</span>
+                        <span class="text-[11px] font-bold uppercase text-violet-400">FASA 03</span>
+                        <h4 class="font-display font-bold text-base text-white mt-1">Penulisan</h4>
+                        <p class="text-xs text-slate-300 mt-2">Artikel ditulis, disusun dan disunting mengikut gaya bahasa Idolverse.</p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-pink-300 font-medium">
+                            <i class="fa-solid fa-user-check mr-1"></i> Wartawan Hiburan & Penulis Rencana
+                        </div>
+                    </div>
+
+                    <!-- Step 04 -->
+                    <div class="glow-card rounded-2xl p-5 relative">
+                        <span class="font-display font-black text-3xl text-electricMagenta/30 absolute top-4 right-5">04</span>
+                        <span class="text-[11px] font-bold uppercase text-pink-400">FASA 04</span>
+                        <h4 class="font-display font-bold text-base text-white mt-1">Reka Bentuk</h4>
+                        <p class="text-xs text-slate-300 mt-2">Visual, poster, fotografi dan elemen multimedia disediakan.</p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-violet-300 font-medium">
+                            <i class="fa-solid fa-user-check mr-1"></i> Pereka Grafik & Editor Video
+                        </div>
+                    </div>
+
+                    <!-- Step 05 -->
+                    <div class="glow-card rounded-2xl p-5 relative">
+                        <span class="font-display font-black text-3xl text-neonViolet/30 absolute top-4 right-5">05</span>
+                        <span class="text-[11px] font-bold uppercase text-violet-400">FASA 05</span>
+                        <h4 class="font-display font-bold text-base text-white mt-1">Semakan</h4>
+                        <p class="text-xs text-slate-300 mt-2">Semakan kualiti akhir, ketepatan fakta, suntingan akhir dan kelulusan penerbitan.</p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-pink-300 font-medium">
+                            <i class="fa-solid fa-user-check mr-1"></i> Ketua Editor & Pembaca Pruf
+                        </div>
+                    </div>
+
+                    <!-- Step 06 -->
+                    <div class="glow-card rounded-2xl p-5 relative">
+                        <span class="font-display font-black text-3xl text-electricMagenta/30 absolute top-4 right-5">06</span>
+                        <span class="text-[11px] font-bold uppercase text-pink-400">FASA 06</span>
+                        <h4 class="font-display font-bold text-base text-white mt-1">Penerbitan</h4>
+                        <p class="text-xs text-slate-300 mt-2">Kandungan diterbitkan di laman web dan dipromosikan ke media sosial rasmi.</p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-violet-300 font-medium">
+                            <i class="fa-solid fa-user-check mr-1"></i> Penyelaras Penerbitan & Pemasaran Digital
+                        </div>
+                    </div>
+
+                    <!-- Step 07 -->
+                    <div class="glow-card rounded-2xl p-5 relative sm:col-span-2">
+                        <span class="font-display font-black text-3xl text-neonViolet/30 absolute top-4 right-5">07</span>
+                        <span class="text-[11px] font-bold uppercase text-violet-400">FASA 07</span>
+                        <h4 class="font-display font-bold text-base text-white mt-1">Penilaian & Analitik</h4>
+                        <p class="text-xs text-slate-300 mt-2">Prestasi capaian dianalisis melalui interaksi pembaca (*like, comment, repost, share*) serta pertambahan pengikut di media sosial bagi penambahbaikan kandungan seterusnya.</p>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-pink-300 font-medium">
+                            <i class="fa-solid fa-user-check mr-1"></i> Penyelaras Projek & Eksekutif Pemasaran Digital
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pengurusan Operasi & Strategi Pemasaran Digital -->
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Left: 5 Teras Pengurusan Operasi & Kawalan Kualiti -->
+                <div class="lg:col-span-7 bg-surface border border-white/10 rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-display font-bold text-lg text-white mb-5">Pengurusan Operasi & Kawalan Kualiti</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-neonViolet/20 text-violet-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-regular fa-calendar-check"></i></span>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Jadual Kekerapan Penerbitan</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Berita hiburan diterbitkan secara <strong>harian</strong>, aktiviti komuniti pada setiap <strong>minggu</strong>, dan majalah digital utama secara <strong>bulanan</strong>.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-electricMagenta/20 text-pink-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-people-group"></i></span>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Penyelarasan Sumber Manusia (26 Kakitangan)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Pengurusan jadual kerja anjal, agihan tugasan adil dan kebajikan keseluruhan 26 orang kakitangan syarikat bagi kelancaran operasi.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-neonViolet/20 text-violet-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-folder-open"></i></span>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Pentadbiran & Dokumentasi</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Pengurusan rekod operasi harian, perjanjian kerjasama penaja serta urusan pentadbiran antara jabatan direkod secara sistematik.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-electricMagenta/20 text-pink-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-cloud"></i></span>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Sistem Teknologi Operasi (Cloud)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Penggunaan platform pengurusan projek dan penyimpanan awan (*cloud*) untuk memudahkan kolaborasi penerbitan digital.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-neonViolet/20 text-violet-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-shield-halved"></i></span>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Kawalan Kualiti & Hak Cipta</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Setiap artikel melalui semakan fakta ketat serta penggunaan bahan visual mematuhi garis panduan hak cipta antarabangsa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Strategi Pemasaran Digital (4 Saluran) -->
+                <div class="lg:col-span-5 bg-surface border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Strategi Pemasaran Digital</h3>
+                        <p class="text-xs text-slate-400 mb-5">Menggunakan 4 platform utama yang paling dekat dengan khalayak sasaran:</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+                            <div class="p-4 rounded-xl bg-obsidian border border-white/5 flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-tiktok text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">TIKTOK</h4>
+                                    <p class="text-xs text-slate-400">Video pendek, berita hiburan pantas dan kandungan *trending*.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-obsidian border border-white/5 flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-instagram text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">INSTAGRAM</h4>
+                                    <p class="text-xs text-slate-400">Poster visual, fotografi artis, artikel ringkas dan pengumuman.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-obsidian border border-white/5 flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-facebook-f text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">FACEBOOK</h4>
+                                    <p class="text-xs text-slate-400">Perkongsian artikel penuh, berita dan komuniti pembaca.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-obsidian border border-neonViolet/30 flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-neonViolet/20 text-violet-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-globe text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">LAMAN WEB RASMI</h4>
+                                    <p class="text-xs text-slate-400">Platform utama untuk membaca majalah digital & hab undian.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. KELESTARIAN PERNIAGAAN & FOOTER (10) -->
+    <section id="kelestarian" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-electricMagenta">10 / KEMAMPANAN JANGKA PANJANG</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">5 Tonggak Kelestarian Perniagaan</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">Pendekatan strategik bagi memastikan IDOLVERSE kekal relevan, menguntungkan dan berdaya saing dalam industri media digital.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="glow-card rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-neonViolet/20 text-violet-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-coins text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Kepelbagaian Pendapatan</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Gabungan pengiklanan, langganan VIP, penajaan jenama dan pemasaran affiliate.</p>
+                </div>
+
+                <div class="glow-card rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-electricMagenta/20 text-pink-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-leaf text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Pengurusan Kos</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Penerbitan digital sepenuhnya mengurangkan kos percetakan fizikal dan pengedaran.</p>
+                </div>
+
+                <div class="glow-card rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-neonViolet/20 text-violet-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-arrows-rotate text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Penambahbaikan Kandungan</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Sentiasa mengadaptasi perubahan minat, format visual dan trend semasa khalayak.</p>
+                </div>
+
+                <div class="glow-card rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-electricMagenta/20 text-pink-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-microchip text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Penggunaan Teknologi</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Mengoptimumkan sistem digital dan analitik bagi meningkatkan kecekapan operasi.</p>
+                </div>
+
+                <div class="glow-card rounded-2xl p-6 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-neonViolet/20 text-violet-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-handshake-angle text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-white">Kerjasama Strategik</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">Membina rangkaian kukuh bersama jenama komersial, institusi budaya dan industri hiburan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2.5 mb-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-neonViolet to-electricMagenta flex items-center justify-center">
+                    <i class="fa-solid fa-sparkles text-white text-xs"></i>
+                </div>
+                <span class="font-display font-extrabold text-2xl tracking-wider text-white">IDOL<span class="text-electricMagenta">VERSE</span></span>
+            </div>
+            <p class="font-display font-bold text-sm tracking-[0.22em] uppercase text-pink-400">
+                IDOLVERSE — BEYOND IDOLS, BEYOND ENTERTAINMENT.
+            </p>
+            <p class="text-xs text-slate-400 mt-3 max-w-md mx-auto">
+                Portfolio Syarikat & Prototaip Majalah Digital • 26 Kakitangan Profesional.
+            </p>
+            <div class="mt-6 pt-6 border-t border-white/5 text-[11px] text-slate-500">
+                © 2026 IDOLVERSE Digital Media. Hak Cipta Terpelihara.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: SAMPLE DIGITAL MAGAZINE PREVIEW -->
+    <div id="magazine-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-surface border border-neonViolet/40 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeMagazineModal()" aria-label="Tutup Pratonton" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-obsidian text-slate-300 hover:text-white flex items-center justify-center border border-white/10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-neonViolet/20 text-violet-300">PRATONTON EDISI #01 • RENCANA KHAS</span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2 leading-tight">
+                Gelombang Hallyu Gen-5: Bagaimana Komuniti Peminat Mencorak Masa Depan Muzik K-Pop
+            </h3>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-slate-400 mt-3 pb-4 border-b border-white/10">
+                <span><i class="fa-solid fa-pen-nib text-pink-400 mr-1"></i> Meja Editorial IDOLVERSE</span>
+                <span><i class="fa-solid fa-language text-violet-400 mr-1"></i> Bahasa Melayu Moden</span>
+                <span><i class="fa-solid fa-shield-check text-emerald-400 mr-1"></i> Disemak Fakta</span>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-300 leading-relaxed mt-5">
+                <p>
+                    Industri hiburan Korea kini memasuki fasa baharu di mana kejayaan sesebuah kumpulan bukan lagi diukur melalui jualan fizikal semata-mata, tetapi kekuatan hubungan dua hala bersama komuniti peminat global.
+                </p>
+                <div class="p-4 rounded-xl bg-obsidian border-l-4 border-electricMagenta">
+                    <p class="text-xs uppercase font-bold text-pink-400 mb-1">Glosari Budaya Korea (Tap-to-Learn)</p>
+                    <p class="text-xs text-slate-200"><strong>Comeback (컴백):</strong> Pelancaran rasmi album atau single baharu artis K-Pop yang disertai promosi pentas mingguan dan konsep visual serba baharu.</p>
+                </div>
+                <p>
+                    Di <strong>IDOLVERSE</strong>, kami membawakan analisis muzik yang mendalam, temu bual eksklusif serta direktori acara komuniti tempatan tanpa sebarang elemen gosip murahan.
+                </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-violet-300 font-semibold"><i class="fa-solid fa-gift mr-1"></i> Selesai membaca? Tuntut +30 Idol Points!</span>
+                <button onclick="claimReadingPoints()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-neonViolet to-electricMagenta text-white hover:opacity-95 transition">
+                    Tuntut Mata & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface border border-neonViolet text-xs font-semibold text-white shadow-xl">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Berjaya!</span>
+    </div>
+
+    <!-- JAVASCRIPT FOR INTERACTIVITY -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Idol Points & Toast Notification Helper
+        let idolPoints = 120;
+        function addIdolPoints(amount, msg) {
+            idolPoints += amount;
+            document.getElementById('idol-points').textContent = idolPoints;
+            showToast(`${msg} (+${amount} Idol Points)`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // 3. Weekly Poll Interactive Logic
+        const pollData = [
+            { id: 0, name: "AESPA — Whiplash Era", votes: 480 },
+            { id: 1, name: "SEVENTEEN — Spill The Feels", votes: 430 },
+            { id: 2, name: "NEWJEANS — How Sweet", votes: 330 }
+        ];
+        let hasVoted = false;
+
+        function renderPoll() {
+            const container = document.getElementById('poll-container');
+            const totalVotes = pollData.reduce((sum, item) => sum + item.votes, 0);
+            document.getElementById('total-votes-badge').textContent = `${totalVotes.toLocaleString()} undian`;
+
+            container.innerHTML = pollData.map(item => {
+                const percent = Math.round((item.votes / totalVotes) * 100);
+                return `
+                    <button onclick="castVote(${item.id})" class="w-full text-left p-3.5 rounded-xl bg-surface hover:bg-surfaceLight border border-white/10 transition relative overflow-hidden group">
+                        <div class="absolute inset-y-0 left-0 bg-gradient-to-r from-neonViolet/30 to-electricMagenta/30 transition-all duration-500" style="width: ${hasVoted ? percent : 0}%"></div>
+                        <div class="relative z-10 flex items-center justify-between text-xs sm:text-sm font-semibold">
+                            <span class="text-white group-hover:text-violet-300 transition">${item.name}</span>
+                            <span class="text-pink-400 font-bold">${hasVoted ? percent + '%' : 'Undi'}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function castVote(id) {
+            if (!hasVoted) {
+                pollData[id].votes += 1;
+                hasVoted = true;
+                renderPoll();
+                const feedback = document.getElementById('poll-feedback');
+                feedback.textContent = "Terima kasih! Undian anda telah direkodkan secara langsung.";
+                feedback.classList.remove('hidden');
+                addIdolPoints(20, "Undian mingguan direkodkan!");
+            } else {
+                showToast("Anda telah menghantar undian untuk minggu ini.");
+            }
+        }
+        renderPoll();
+
+        // 4. Mini K-Pop Trivia Quiz Logic
+        const quizQuestions = [
+            {
+                question: "Apakah maksud gabungan nama majalah digital “IDOLVERSE”?",
+                options: [
+                    "Idol + Universe (Dunia hiburan tanpa sempadan)",
+                    "Idol + Diverse (Pelbagai genre muzik klasik)",
+                    "Idol + Reverse (Imbasan sejarah muzik lama)"
+                ],
+                correct: 0
+            },
+            {
+                question: "Berapakah jumlah keseluruhan kakitangan dalam struktur organisasi IDOLVERSE?",
+                options: [
+                    "20 orang kakitangan",
+                    "26 orang kakitangan (6 Pengurusan Utama + 20 Staf)",
+                    "15 orang kakitangan"
+                ],
+                correct: 1
+            },
+            {
+                question: "Apakah persamaan USP utama IDOLVERSE yang membezakannya dengan portal gosip biasa?",
+                options: [
+                    "Majalah Digital + Komuniti Peminat (Interaktif & Positif)",
+                    "Hanya menjual tiket konsert tanpa artikel berita",
+                    "Menerbitkan majalah bercetak mingguan sahaja"
+                ],
+                correct: 0
+            }
+        ];
+        let currentQuizIndex = 0;
+        let quizAnswered = false;
+
+        function renderQuiz() {
+            const q = quizQuestions[currentQuizIndex];
+            quizAnswered = false;
+            document.getElementById('quiz-progress').textContent = `Soalan ${currentQuizIndex + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-question').textContent = q.question;
+            document.getElementById('quiz-feedback').textContent = "Pilih jawapan yang tepat untuk menguji pengetahuan anda.";
+            document.getElementById('quiz-feedback').className = "text-xs font-medium text-slate-300";
+            document.getElementById('next-quiz-btn').classList.add('hidden');
+
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="checkQuizAnswer(${idx})" id="quiz-opt-${idx}" class="w-full text-left p-3 rounded-xl bg-surface hover:bg-surfaceLight border border-white/10 text-xs sm:text-sm text-slate-200 transition">
+                    <span class="font-bold text-violet-400 mr-2">${String.fromCharCode(65 + idx)}.</span> ${opt}
+                </button>
+            `).join('');
+        }
+
+        function checkQuizAnswer(selectedIdx) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const q = quizQuestions[currentQuizIndex];
+            const feedbackEl = document.getElementById('quiz-feedback');
+            const selectedBtn = document.getElementById(`quiz-opt-${selectedIdx}`);
+            const correctBtn = document.getElementById(`quiz-opt-${q.correct}`);
+
+            if (selectedIdx === q.correct) {
+                selectedBtn.classList.add('border-emerald-500', 'bg-emerald-950/40', 'text-emerald-200');
+                feedbackEl.textContent = "Tahniah! Jawapan anda tepat.";
+                feedbackEl.className = "text-xs font-semibold text-emerald-400";
+                addIdolPoints(15, "Jawapan kuiz tepat!");
+            } else {
+                selectedBtn.classList.add('border-rose-500', 'bg-rose-950/40', 'text-rose-200');
+                correctBtn.classList.add('border-emerald-500', 'bg-emerald-950/30');
+                feedbackEl.textContent = "Kurang tepat! Jawapan betul ditandakan hijau.";
+                feedbackEl.className = "text-xs font-semibold text-rose-400";
+            }
+
+            if (currentQuizIndex < quizQuestions.length - 1) {
+                document.getElementById('next-quiz-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('next-quiz-btn').textContent = "Ulang Kuiz ↻";
+                document.getElementById('next-quiz-btn').classList.remove('hidden');
+            }
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex = (currentQuizIndex + 1) % quizQuestions.length;
+            renderQuiz();
+        }
+        renderQuiz();
+
+        // 5. 20 Jawatan Kakitangan Directory & Filter
+        const staffList = [
+            // Editorial (5)
+            { title: "Editor Kandungan", dept: "Editorial", icon: "fa-file-pen", desc: "Menyunting struktur artikel dan memastikan keselarasan nada editorial." },
+            { title: "Wartawan Hiburan", dept: "Editorial", icon: "fa-newspaper", desc: "Melaporkan berita harian K-Pop, muzik dan perkembangan artis." },
+            { title: "Penulis Rencana", dept: "Editorial", icon: "fa-feather", desc: "Menghasilkan esei analisis mendalam, profil artis dan ulasan album." },
+            { title: "Penyelidik Kandungan", dept: "Editorial", icon: "fa-magnifying-glass", desc: "Mengumpul fakta sahih, data carta muzik dan sumber rujukan." },
+            { title: "Pembaca Pruf", dept: "Editorial", icon: "fa-spell-check", desc: "Menyemak tatabahasa, ejaan istilah Korea dan ketepatan akhir." },
+            // Pemasaran (4)
+            { title: "Eksekutif Media Sosial", dept: "Pemasaran", icon: "fa-hashtag", desc: "Menguruskan kandungan harian di TikTok, Instagram dan Facebook." },
+            { title: "Eksekutif Pengiklanan", dept: "Pemasaran", icon: "fa-rectangle-ad", desc: "Mengendalikan slot iklan digital dan pakej promosi pengiklan." },
+            { title: "Eksekutif Perhubungan Awam", dept: "Pemasaran", icon: "fa-handshake", desc: "Menyelaras komunikasi bersama penganjur acara, agensi dan penaja." },
+            { title: "Eksekutif Pemasaran Digital", dept: "Pemasaran", icon: "fa-chart-line", desc: "Menganalisis prestasi kempen, trafik laman web dan SEO." },
+            // Operasi (4)
+            { title: "Eksekutif Sumber Manusia", dept: "Operasi", icon: "fa-user-tie", desc: "Membantu pengambilan bakat, kebajikan staf dan jadual kerja 26 kakitangan." },
+            { title: "Penyelaras Projek", dept: "Operasi", icon: "fa-diagram-project", desc: "Memastikan setiap kempen khas dan aktiviti komuniti mengikut garis masa." },
+            { title: "Pembantu Pentadbiran", dept: "Operasi", icon: "fa-folder-tree", desc: "Mengurus dokumentasi harian, rekod rasmi dan keperluan pejabat." },
+            { title: "Penyelaras Penerbitan", dept: "Operasi", icon: "fa-calendar-days", desc: "Menyelaras jadual penerbitan harian, mingguan dan majalah bulanan." },
+            // Kewangan (3)
+            { title: "Akauntan", dept: "Kewangan", icon: "fa-calculator", desc: "Menyediakan laporan kewangan bulanan, audit dan pematuhan cukai." },
+            { title: "Eksekutif Belanjawan", dept: "Kewangan", icon: "fa-wallet", desc: "Mengawal kos produksi kandungan dan peruntukan setiap jabatan." },
+            { title: "Pegawai Akaun", dept: "Kewangan", icon: "fa-file-invoice-dollar", desc: "Menguruskan invois pelanggan, kutipan tajaan dan bayaran pembekal." },
+            // Pengurus Sumber Manusia (4)
+            { title: "Pereka Grafik", dept: "Sumber Manusia", icon: "fa-bezier-curve", desc: "Mereka bentuk susun atur muka depan majalah, poster dan infografik." },
+            { title: "Jurugambar", dept: "Sumber Manusia", icon: "fa-camera-retro", desc: "Merakam fotografi editorial, liputan acara dan potret eksklusif." },
+            { title: "Editor Video", dept: "Sumber Manusia", icon: "fa-scissors", desc: "Menyunting video pendek TikTok/Reels, temu bual dan klip sorotan." },
+            { title: "Pereka Multimedia", dept: "Sumber Manusia", icon: "fa-wand-sparkles", desc: "Membangunkan elemen visual interaktif dan grafik bergerak majalah." }
+        ];
+
+        function filterStaff(dept) {
+            // Update active button styling
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === dept) {
+                    btn.className = "filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-neonViolet text-white transition";
+                } else {
+                    btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface text-slate-300 hover:text-white border border-white/10 transition";
+                }
+            });
+
+            const filtered = dept === 'Semua' ? staffList : staffList.filter(s => s.dept === dept);
+            const grid = document.getElementById('staff-grid');
+
+            grid.innerHTML = filtered.map((staff, index) => `
+                <div class="glow-card rounded-2xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${staff.dept === 'Editorial' || staff.dept === 'Operasi' || staff.dept === 'Sumber Manusia' ? 'bg-neonViolet/20 text-violet-300' : 'bg-electricMagenta/20 text-pink-300'}">
+                                ${staff.dept}
+                            </span>
+                            <i class="fa-solid ${staff.icon} text-slate-400 text-xs"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-sm text-white">${staff.title}</h4>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${staff.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        filterStaff('Semua');
+
+        // 6. Magazine Preview Modal Functions
+        function openMagazineModal() {
+            const modal = document.getElementById('magazine-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMagazineModal() {
+            const modal = document.getElementById('magazine-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function claimReadingPoints() {
+            closeMagazineModal();
+            addIdolPoints(30, "Rencana selesai dibaca!");
+        }
+    </script>
+</body>
+</html>
